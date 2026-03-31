@@ -1,4 +1,4 @@
-const taskInput = document.getElementById("taskInput");
+/* const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 const taskCount = document.getElementById("taskCount");
@@ -110,4 +110,54 @@ function saveTasks() {
 }
 
 // Initial Render
-renderTasks();
+// renderTasks() */
+const form = document.getElementById("myForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const successMessage = document.getElementById("successMessage");
+
+function isValidEmail(email) {
+  return /^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email);
+}
+
+nameInput.addEventListener("input", () => {
+  if (nameInput.value.trim() === "") {
+    nameError.textContent = "Name is required";
+  } else {
+    nameError.textContent = "";
+  }
+});
+
+emailInput.addEventListener("input", () => {
+  if (!isValidEmail(emailInput.value)) {
+    emailError.textContent = "Invalid email";
+  } else {
+    emailError.textContent = "";
+  }
+});
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let valid = true;
+
+  if (nameInput.value.trim() === "") {
+    nameError.textContent = "Name is required";
+    valid = false;
+  }
+
+  if (!isValidEmail(emailInput.value)) {
+    emailError.textContent = "Enter a valid email";
+    valid = false;
+  }
+
+  if (valid) {
+    successMessage.textContent = "Form submitted successfully!";
+    form.reset();
+  } else {
+    successMessage.textContent = "";
+  }
+});
